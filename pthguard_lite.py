@@ -216,6 +216,7 @@ def build_parser() -> argparse.ArgumentParser:
             "Full version: https://py-forge.com/products/pthguard-python-backdoor-scanner"
             "?utm_source=github&utm_medium=cli&utm_campaign=pthguard-lite"
         ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument(
