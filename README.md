@@ -1,8 +1,10 @@
 # pthguard-lite: find malicious .pth files in Python site-packages
 
+[![PyPI](https://img.shields.io/pypi/v/pthguard-lite)](https://pypi.org/project/pthguard-lite/)
+
 Python runs every line that starts with `import` in a .pth file inside site-packages each time the interpreter starts, which makes these files a quiet place for a supply-chain backdoor. pthguard-lite helps you list the .pth files in an environment and flag the lines that execute code, using only the standard library.
 
-- One file, Python 3.9+. Nothing to `pip install`.
+- Optional `pip install`, or just download the one file. Python 3.9+ standard library only.
 - Safe to invoke as `python -I -S` so your own site customizations stay off.
 - Plain text report; exit code `1` when a HIGH or CRITICAL finding appears.
 
@@ -11,10 +13,20 @@ Need RECORD hash checks, a known-bad package list, or a JSON report? That is the
 ## Install
 
 ```bash
+pip install pthguard-lite
+# or: pipx install pthguard-lite
+pthguard-lite --help
+```
+
+Or download the single file (Python 3.9+, stdlib only, no extra packages):
+
+```bash
 curl -fsSLO https://raw.githubusercontent.com/alessio1999xx-debug/pthguard-lite/main/pthguard_lite.py
 chmod +x pthguard_lite.py
 python -I -S pthguard_lite.py --help
 ```
+
+After `pip install`, use `pthguard-lite` in place of `python -I -S pthguard_lite.py`.
 
 ## What a malicious .pth file looks like
 
